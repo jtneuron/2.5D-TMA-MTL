@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">2.5D-TMA-MTL</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13254A"/>
+      <stop offset="1" stop-color="#1F3F73"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- 2.5D: seven separate, depth-ordered sections of one tissue core (bottom section drawn first) -->
+  <g stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2">
+    <ellipse cx="170" cy="371" rx="104" ry="22" fill="#4F2F86" stroke="none"/>
+    <ellipse cx="170" cy="366" rx="104" ry="22" fill="#7E4AB3"/>
+    <ellipse cx="170" cy="335" rx="104" ry="22" fill="#62399B" stroke="none"/>
+    <ellipse cx="170" cy="330" rx="104" ry="22" fill="#9659B8"/>
+    <ellipse cx="170" cy="299" rx="104" ry="22" fill="#76459F" stroke="none"/>
+    <ellipse cx="170" cy="294" rx="104" ry="22" fill="#AF6BBE"/>
+    <ellipse cx="170" cy="263" rx="104" ry="22" fill="#8A54A3" stroke="none"/>
+    <ellipse cx="170" cy="258" rx="104" ry="22" fill="#C47CC2"/>
+    <ellipse cx="170" cy="227" rx="104" ry="22" fill="#A064A6" stroke="none"/>
+    <ellipse cx="170" cy="222" rx="104" ry="22" fill="#D88EC7"/>
+    <ellipse cx="170" cy="191" rx="104" ry="22" fill="#B376AA" stroke="none"/>
+    <ellipse cx="170" cy="186" rx="104" ry="22" fill="#E9A0CB"/>
+    <ellipse cx="170" cy="155" rx="104" ry="22" fill="#C487AE" stroke="none"/>
+    <ellipse cx="170" cy="150" rx="104" ry="22" fill="#F7B2CF"/>
+  </g>
+
+  <!-- nuclei on the top section (H&E) -->
+  <g fill="#5B2C83" fill-opacity="0.7">
+    <circle cx="104" cy="149" r="3.5"/>
+    <circle cx="126" cy="156" r="4.5"/>
+    <circle cx="146" cy="143" r="4"/>
+    <circle cx="156" cy="160" r="5"/>
+    <circle cx="180" cy="148" r="4.5"/>
+    <circle cx="202" cy="160" r="4"/>
+    <circle cx="216" cy="142" r="4.5"/>
+    <circle cx="238" cy="154" r="4"/>
+  </g>
+
+  <!-- depth-ordered aggregation: every section feeds the routing hub -->
+  <g stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M274 150 L338 258"/>
+    <path d="M274 186 L338 258"/>
+    <path d="M274 222 L338 258"/>
+    <path d="M274 258 L338 258"/>
+    <path d="M274 294 L338 258"/>
+    <path d="M274 330 L338 258"/>
+    <path d="M274 366 L338 258"/>
+  </g>
+
+  <!-- multi-task branches -->
+  <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M338 258 C 372 258, 378 160, 400 160"/>
+    <path d="M338 258 L 404 258"/>
+    <path d="M338 258 C 372 258, 378 356, 400 356"/>
+  </g>
+
+  <!-- knowledge exchange between the tasks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none">
+    <path d="M452 180 Q 474 208 460 232"/>
+    <path d="M460 284 Q 474 308 452 336"/>
+  </g>
+
+  <!-- routing hub -->
+  <circle cx="338" cy="258" r="24" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/>
+  <circle cx="338" cy="258" r="14" fill="#FFFFFF"/>
+
+  <!-- task 1: biomarker -->
+  <circle cx="424" cy="160" r="30" fill="#F5B841"/>
+  <g stroke="#13254A" stroke-width="6" stroke-linecap="round">
+    <path d="M412 160 H436"/>
+    <path d="M424 148 V172"/>
+  </g>
+
+  <!-- task 2: Lauren subtype -->
+  <circle cx="434" cy="258" r="30" fill="#3CC8B4"/>
+  <g fill="#13254A">
+    <circle cx="434" cy="247" r="5.5"/>
+    <circle cx="424" cy="265" r="5.5"/>
+    <circle cx="444" cy="265" r="5.5"/>
+  </g>
+
+  <!-- task 3: overall survival (Kaplan-Meier steps) -->
+  <circle cx="424" cy="356" r="30" fill="#FF7A6B"/>
+  <path d="M408 343 H419 V352 H430 V361 H441" stroke="#13254A" stroke-width="5" stroke-linecap="round"
+        stroke-linejoin="round" fill="none"/>
+</svg>

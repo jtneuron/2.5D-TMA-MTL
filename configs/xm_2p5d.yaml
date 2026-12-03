@@ -1,0 +1,39 @@
+data: data/XM-2.5D_UNI.pt
+num_layers_v: 7
+feature_dim: null
+
+tasks:
+  - {name: HER2,   kind: binary,   label: her2,   out: 2}
+  - {name: Lauren, kind: lauren,   label: lauren, out: 2}
+  - {name: OS,     kind: survival, time: os_time, event: os_event, out: 4}
+
+model:
+  mil: attrimil
+  slide_dim: 512
+  dke_dim: 256
+  n_stages: 5
+  num_experts: 4
+  top_k: 1
+  task_embed_dim: 64
+  tau: 0.85
+  ssp_heads: 8
+  gumbel_tau: 1.0
+  eval_routing: gumbel_hard
+
+loss: {lambda_aux: 0.01, lambda_div: 0.1, survival_bins: 4}
+
+train:
+  epochs: 15
+  optimizer: adam
+  lr: 1.0e-5
+  weight_decay: 1.0e-5
+  cosine_eta_min: 5.0e-7
+  batch_size: 1
+  folds: 5
+  seed: 1546
+  split: [7, 1, 2]
+  augment: {noise: 0.3, scale: [0.9, 1.1], drop: 0.1, shuffle: true, mixup_alpha: 0.2}
+
+report:
+  pooled: true
+  bootstrap: 1000
