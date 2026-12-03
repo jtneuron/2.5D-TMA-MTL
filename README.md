@@ -20,25 +20,6 @@ Gumbel-Softmax selection and an adaptive gate), followed by the task heads.
 
 ## Correspondence with the paper
 
-The whole network is in `tma_mtl/models/framework.py`.
-
-| Paper | Code (`tma_mtl/models/framework.py` unless stated otherwise) |
-|---|---|
-| Task embedding, X_cond (Sec. III-C-1) | `TCDRBlock.forward` |
-| Eq. (1) task-driven gate, Top-K | `TaskDrivenGate` |
-| Eq. (2) retention probability π, mask M = 1[π > τ], straight-through estimator | `TaskAwareMaskExpert`, `straight_through_mask` |
-| Eq. (3) feature-aware experts + linear residual W_skip | `TCDRBlock.run_experts`, `TCDRBlock.forward` |
-| Eqs. (4)–(5) load-balancing loss | `load_balancing_loss` |
-| Eq. (6) diversity loss (m = 0.5) | `diversity_loss` |
-| z = MIL(LN(X_moe)) | `SlideAggregator`, `ABMILEmbed`, `AttriMILEmbed` |
-| Slice Sequence Perception block (Sec. III-C-2) | `SliceSequencePerception` |
-| Task-Aware Fusion block (Sec. III-D-1) | `ChannelAttention`, `SlideAttention`, `TaskAwareFusion` |
-| Dynamic Knowledge Exchange block, Eqs. (7)–(11) (Sec. III-D-2) | `Adds`, `DynamicKnowledgeExchange` |
-| Forward pass (Algorithm S.Alg.1 of the supplementary material) | `TMAMultiTaskNet.forward` |
-| Eqs. (12)–(15) losses | `tma_mtl/losses.py` |
-| Evaluation protocol, thresholds, metrics (Sec. IV-B) | `train.py`, `tma_mtl/metrics.py` |
-| Bootstrap confidence intervals, paired bootstrap test, risk groups / HR / log-rank (Sec. IV-B, V-A) | `tma_mtl/stats.py`, `compare.py` |
-
 Default hyper-parameters (`configs/*.yaml`): E = 4 experts, K = 1, 64-d task embedding, τ = 0.85, 512-d slide vectors,
 8 SSP heads, S = 5 DKE stages with 256-d representations, λ_aux = 0.01, λ_div = 0.1, four survival time bins;
 Adam, 15 epochs, batch size 1.
